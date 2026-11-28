@@ -287,15 +287,16 @@
 
   // Cookie: спрашиваем один раз; аналитика включается только после согласия
   const ANALYTICS = {
-    metrika: '',   // номер счётчика Яндекс Метрики, например '98765432'
+    metrika: 114753631,   // номер счётчика Яндекс Метрики
     ga: ''         // идентификатор Google Analytics, например 'G-XXXXXXX'
   };
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const loadAnalytics = () => {
     if (window.__clueAnalytics) return; window.__clueAnalytics = true;
     if (ANALYTICS.metrika) {
-      (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
-      window.ym(ANALYTICS.metrika, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true });
+      document.querySelectorAll('form input, form textarea').forEach(f => f.classList.add('ym-disable-keys'));   // Вебвизор не записывает ввод в формы
+      (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=' + ANALYTICS.metrika, 'ym');
+      window.ym(ANALYTICS.metrika, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
     }
     if (ANALYTICS.ga) {
       const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ANALYTICS.ga; document.head.appendChild(g);
