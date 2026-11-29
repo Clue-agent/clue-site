@@ -9,3 +9,4 @@ _versions/
 *.zip
 desktop.ini
 tmp/
+.claude/launch.json
