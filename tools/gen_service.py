@@ -121,9 +121,9 @@ def page(d):
       '    <div class="pw__cur"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1l13 6.2-5.8 1.6L5.6 15z"/></svg><span>clue</span></div></div>')
     chk = ''.join(f'<li>{esc(c)}</li>' for c in d['checks'])
     frames = f'''
-      <div class="pr__f pr__f--brief is-on" data-f="0"><div class="pr-brief"><p class="pr-brief__h">Задача <span>{d.get('brief_tag','концепт '+d['example_name'])}</span></p>{bf}</div></div>
+      <div class="pr__f pr__f--brief is-on" data-f="0"><div class="pr-brief"><p class="pr-brief__h">Задача <span>{d.get('brief_tag','проект '+d['example_name'])}</span></p>{bf}</div></div>
       <div class="pr__f" data-f="1">{wire}</div>
-      <div class="pr__f" data-f="2"><div class="pr-dz">{browser(E+'d-hero.webp','Дизайн первого экрана — концепт '+d['example_name'])}<div class="pr-dz__ph">{phone(E+'m-color.webp','')}</div></div></div>
+      <div class="pr__f" data-f="2"><div class="pr-dz">{browser(E+'d-hero.webp','Дизайн первого экрана — проект '+d['example_name'])}<div class="pr-dz__ph">{phone(E+'m-color.webp','')}</div></div></div>
       <div class="pr__f" data-f="3"><div class="pr-qa"><div class="pr-qa__tb">{tablet(E+'t-hero.webp','Проверка на планшете')}</div><div class="pr-qa__ph">{phone(E+d.get('qa_img','m-form.webp'),d.get('qa_alt','Проверка формы на телефоне'))}</div><ul class="pr-qa__l">{chk}</ul></div></div>
       <div class="pr__f" data-f="4"><div class="pr-go"><div class="pr-go__ph">{podium(phone(E+d.get('go_img','m-done.webp'),d.get('go_alt','Экран после заявки')))}</div><div class="pr-go__n"><p class="pr-go__t"><i></i>{esc(d.get('go_title','Новая заявка'))} <span>{esc(d.get('go_when','сейчас'))}</span></p><p>{esc(d['lead_demo'])}</p><small>{esc(d.get('go_note','пример уведомления'))}</small></div></div></div>'''
     if cards:   # вместо макетов — мини-интерфейсы: по одному на этап (вид задаёт ключ "kind")
@@ -199,7 +199,7 @@ def page(d):
 <!-- 06 ПРИМЕР -->
 <a class="card ex" href="proekty/{d['example']}/" data-cur>
   <div class="ex__tx">
-    <p class="aside aside--on-b">( пример — концепт студии )</p>
+    <p class="aside aside--on-b">( пример из портфолио )</p>
     <p class="ex__t">{esc(d['example_title'])}</p>
     <span class="ex__more">смотреть кейс {d['example_name']} <span aria-hidden="true">→</span></span>
   </div>
