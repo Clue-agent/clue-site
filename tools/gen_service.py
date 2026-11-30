@@ -243,6 +243,7 @@ def page(d):
 <meta name="theme-color" content="#F2F2F2">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/logo/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/InterDisplay-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
