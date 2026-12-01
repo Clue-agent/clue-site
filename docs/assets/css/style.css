@@ -242,6 +242,7 @@ body.menu-open{overflow:hidden}
 .sv__list{margin-top:26px}
 .sv__list a{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:17px;transition:padding .55s var(--ease-btn),color .45s var(--ease-btn)}
 .sv__list span{color:var(--muted);white-space:nowrap}
+.sv__list small{display:block;margin-top:2px;font-size:13px;text-align:right}
 @media (hover:hover){.sv__list a:hover{padding-left:6px;color:var(--blue)}}
 .sv__ft{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:28px;font-size:15px}
 .sv__ft>span{color:var(--muted)}
