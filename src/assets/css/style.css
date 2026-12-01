@@ -640,6 +640,17 @@ body.menu-open{overflow:hidden}
 @media (hover:hover){.modal__x:hover{background:var(--ink);transform:rotate(90deg)}.modal__x:hover::before,.modal__x:hover::after{background:#fff}}
 .form__close{margin-top:28px}
 body.modal-open{overflow:hidden}
+/* невысокие экраны ноутбуков: форма с hCaptcha помещается без прокрутки */
+@media (min-width:641px) and (max-height:860px){
+  .modal__form{padding:24px 28px 16px}
+  .modal__form .form__chips legend{margin-bottom:8px}
+  .modal__form .form__chips span{height:36px}
+  .modal__form .field{margin-top:10px}
+  .modal__form .field textarea{min-height:76px;height:76px}
+  .modal__form .check{margin-top:14px}
+  .modal__form .form__hc{margin-top:12px}
+  .modal__form .form__submit{margin-top:16px}
+}
 
 /* на телефоне — лист снизу */
 @media (max-width:760px){
