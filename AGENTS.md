@@ -141,12 +141,18 @@ title/description и тексты страницы, меню в `index.html`, `s
 
 ## Что ещё не заполнено
 
+- `CONTACTS.email` в `main.js` пустой — пункты Email на сайте скрыты.
 - `ANALYTICS.ga` в `main.js` пустой: Google Analytics напрямую не подключён.
 
 Google Tag Manager подключён: контейнер `GTM-P4NQSHC6` (`GTM_ID` в `tools/seo.py`), seo.py вставляет его
 сразу после `<head>` на каждой странице. Работает в Consent Mode: до «хорошо» в cookie-баннере
 `analytics_storage` и рекламные режимы — `denied` (Google не ставит cookie); после «хорошо» main.js
-отправляет `gtag('consent', 'update', …)`. Теги (например, GA4) добавляются в кабинете GTM, не в коде.
+отправляет `gtag('consent', 'update', …)`. 
+Контейнер создан из Google Analytics (тег Google), в кабинете tagmanager.google.com его нет:
+он уже отправляет данные в GA4 `G-1C64PV04MH`, настройки — в GA4 → «Потоки данных» → «Настроить тег».
+События — функция `track()` в `main.js`: `gtag('event', …)` в GA4 и цели Метрики (`reachGoal`).
+Сейчас: `generate_lead` (заявка реально отправлена, параметр `form_format`), `form_open` (открыто окно
+заявки), `telegram_click` (клик по ссылке t.me). Имя и контакт из формы в события не передавать.
 
 Яндекс Метрика подключена: счётчик `114753631` (`ANALYTICS.metrika` в `main.js`), с Вебвизором.
 Загружается только после согласия в cookie-баннере («хорошо»); поля форм помечаются `ym-disable-keys`,

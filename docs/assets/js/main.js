@@ -290,6 +290,12 @@
     metrika: 114753631,   // номер счётчика Яндекс Метрики
     ga: ''         // идентификатор Google Analytics, например 'G-XXXXXXX'
   };
+  // События в Google Analytics (через тег Google в <head>) и цели Метрики: generate_lead, form_open, telegram_click.
+  // Личные данные не передаём.
+  const track = (event, params) => {
+    if (window.gtag) window.gtag('event', event, params || {});
+    if (window.ym && ANALYTICS.metrika) window.ym(ANALYTICS.metrika, 'reachGoal', event, params);
+  };
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const loadAnalytics = () => {
     if (window.__clueAnalytics) return; window.__clueAnalytics = true;
@@ -340,6 +346,8 @@
     if (url) a.setAttribute('href', url);
     else { const li = a.closest('li'); (li || a).hidden = true; }   // контакта пока нет — не показываем пункт
   });
+
+  document.addEventListener('click', e => { if (e.target.closest('a[href*="t.me/"]')) track('telegram_click'); });
 
   // Ссылки, которые ещё не заполнены (Telegram, Email)
   document.querySelectorAll('[data-todo]').forEach(a => {
@@ -469,11 +477,11 @@
           message: fd.get('message') || '', agree: agree.checked, website: fd.get('website') || '',
           t: t0 ? Date.now() - t0 : 0, token, page: location.pathname
         };
-        let res;
+        let res, bot = false;
         if (viaW3F) {
           // Боты: заполнили скрытое поле или отправили быстрее 3 секунд — показываем «успех», но ничего не отправляем
           const fast = payload.t > 0 && payload.t < 3000;
-          if (payload.website || fast) res = { ok: true, status: 200 };
+          if (payload.website || fast) { res = { ok: true, status: 200 }; bot = true; }
           else {
             const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact.trim());
             const body = {
@@ -496,6 +504,7 @@
         if (res.status === 429) { status.innerHTML = 'Слишком много заявок подряд. Попробуйте через час или ' + tgLink + '.'; return; }
         if (res.status === 400) { status.innerHTML = 'Не удалось подтвердить, что вы не робот. Нажмите «отправить» ещё раз или ' + tgLink + '.'; return; }
         if (!res.ok) throw new Error(res.status);
+        if (!bot) track('generate_lead', { form_format: payload.format || 'не указан' });
         form.querySelector('.form__body').hidden = true;
         const ok = form.querySelector('.form__ok');
         ok.hidden = false;
@@ -552,6 +561,7 @@
       e.preventDefault();
       e.stopPropagation();
       openModal(t.dataset.format, t.dataset.msg);
+      track('form_open', { form_format: t.dataset.format || 'не указан' });
     }, true);
     modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
     document.addEventListener('keydown', e => {
