@@ -16,6 +16,7 @@
 - Хостинг: GitHub Pages, ветка `main`, папка `/docs`
 - Домен и DNS: регистратор hoster.by, DNS-серверы `u1.hoster.by` / `u2.hoster.by`,
   записи: 4 × A `clue.by` → `185.199.108–111.153`, CNAME `www` → `clue-agent.github.io.`
+- Почта: hello@clue.by (`CONTACTS.email` в `main.js` — ссылки Email в футере, меню и окне заявки; адрес на «Контактах»; `email` в `ORG` в seo.py)
 - Язык сайта и общения с владельцем — русский.
 
 ## Структура
@@ -140,7 +141,6 @@ title/description и тексты страницы, меню в `index.html`, `s
 
 ## Что ещё не заполнено
 
-- `CONTACTS.email` в `main.js` пустой — пункты Email на сайте скрыты.
 - `ANALYTICS.ga` в `main.js` пустой: Google Analytics напрямую не подключён.
 
 Google Tag Manager подключён: контейнер `GTM-P4NQSHC6` (`GTM_ID` в `tools/seo.py`), seo.py вставляет его
