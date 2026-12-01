@@ -325,7 +325,7 @@
   // Контакты: впишите ссылки сюда — они подставятся во все кнопки Telegram и Email на сайте
   const CONTACTS = {
     telegram: 'https://t.me/ClueDesign',
-    email: ''       // например 'mailto:hello@clue.by'
+    email: 'mailto:hello@clue.by'
   };
   // Форма заявки. Сейчас заявки уходят через Web3Forms на почту аккаунта Web3Forms.
   // Если позже подключите свой обработчик в Yandex Cloud (backend/form-handler/nastroika.md) —

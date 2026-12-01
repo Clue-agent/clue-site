@@ -39,6 +39,7 @@ ORG = {
     'areaServed': [{'@type': 'City', 'name': 'Могилёв'}, {'@type': 'Country', 'name': 'Беларусь'}, {'@type': 'Country', 'name': 'Россия'}],
     'knowsLanguage': 'ru',
     'currenciesAccepted': 'BYN',
+    'email': 'hello@clue.by',
     'sameAs': [TELEGRAM],
 }
 

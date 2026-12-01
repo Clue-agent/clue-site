@@ -1435,6 +1435,8 @@ body.modal-open{overflow:hidden}
 .kt-form{display:flex;flex-direction:column;align-items:flex-start;min-height:440px;padding:var(--pad);background:#F0EEEA}
 .kt-form__t{margin-top:auto;font-size:clamp(30px,2.8vw,42px);letter-spacing:-.04em;line-height:1.05}
 .kt-form__p{margin:16px 0 28px;max-width:400px;font-size:16px;line-height:1.5;color:#4A4A4A}
+.kt-form__mail{margin:20px 0 0}
+.kt-form__mail a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .kt-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin:0 var(--gap)}
 .kt-steps .card{margin:0;padding:32px 32px 36px;min-height:260px;display:flex;flex-direction:column}
 .kt-steps li:nth-child(1){background:#E6E9F8}.kt-steps li:nth-child(2){background:#E9E6F5}.kt-steps li:nth-child(3){background:#E3E7FB}
