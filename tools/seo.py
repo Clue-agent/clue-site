@@ -14,6 +14,18 @@ DOMAIN = 'clue.by'
 OG_IMAGE = '/assets/img/og/clue-og.jpg'
 TELEGRAM = 'https://t.me/ClueDesign'
 
+# Google Tag Manager: стоит сразу после <head> на всех страницах.
+# Consent Mode: пока посетитель не нажал «хорошо» в cookie-баннере, analytics_storage = denied
+# (Google не ставит cookie). Согласие включает main.js: gtag('consent', 'update', …).
+GTM_ID = 'GTM-P4NQSHC6'
+GTM_HEAD = (
+    "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+    "var ck;try{ck=localStorage.getItem('clue-cookie')}catch(e){}"
+    "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
+    "analytics_storage:ck==='all'?'granted':'denied'});gtag('js',new Date());</script>\n"
+    f'<script async src="https://www.googletagmanager.com/gtm.js?id={GTM_ID}"></script>'
+)
+
 ORG = {
     '@type': 'ProfessionalService',
     '@id': SITE + '/#studio',
@@ -142,6 +154,7 @@ def process(out):
             block = '\n'.join(head)
             anchor = re.search(r'<meta property="og:type"[^>]*>', s) or re.search(r'<meta name="description"[^>]*>', s)
             s = s[:anchor.end()] + '\n' + block + s[anchor.end():] if anchor else s.replace('</head>', block + '\n</head>', 1)
+            s = s.replace('<head>', '<head>\n' + GTM_HEAD, 1)
             open(p, 'w', encoding='utf-8').write(s)
             if not is404:
                 pages.append(path)

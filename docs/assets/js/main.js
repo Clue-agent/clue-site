@@ -288,8 +288,7 @@
   // Cookie: спрашиваем один раз; аналитика включается только после согласия
   const ANALYTICS = {
     metrika: 114753631,   // номер счётчика Яндекс Метрики
-    ga: '',        // идентификатор Google Analytics, например 'G-XXXXXXX'
-    gtm: 'GTM-P4NQSHC6'   // контейнер Google Tag Manager (теги настраиваются в кабинете GTM)
+    ga: ''         // идентификатор Google Analytics, например 'G-XXXXXXX'
   };
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const loadAnalytics = () => {
@@ -303,10 +302,6 @@
       const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + ANALYTICS.ga; document.head.appendChild(g);
       window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag('js', new Date()); window.gtag('config', ANALYTICS.ga);
     }
-    if (ANALYTICS.gtm) {
-      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      const t = document.createElement('script'); t.async = true; t.src = 'https://www.googletagmanager.com/gtm.js?id=' + ANALYTICS.gtm; document.head.appendChild(t);
-    }
   };
   const showCookie = () => {
     if (document.querySelector('.ck')) return;
@@ -318,7 +313,7 @@
       + '<div class="ck__btns"><button type="button" class="ck__yes">хорошо</button><button type="button" class="ck__no">только нужные</button></div>';
     body.appendChild(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-on')));
-    const done = v => { store.set('clue-cookie', v); if (v === 'all') loadAnalytics(); el.classList.remove('is-on'); setTimeout(() => el.remove(), 700); };
+    const done = v => { store.set('clue-cookie', v); if (window.gtag) window.gtag('consent', 'update', { analytics_storage: v === 'all' ? 'granted' : 'denied' }); if (v === 'all') loadAnalytics(); el.classList.remove('is-on'); setTimeout(() => el.remove(), 700); };
     el.querySelector('.ck__yes').addEventListener('click', () => done('all'));
     el.querySelector('.ck__no').addEventListener('click', () => done('need'));
   };
