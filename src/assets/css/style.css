@@ -1999,3 +1999,21 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
 @media (max-width:380px){
   .ds-handoff__list{grid-template-columns:minmax(0,1fr)}
 }
+.pl__body table{width:100%;margin-top:16px;border-collapse:collapse;font-size:15px;line-height:1.45;color:#3A3A3A}
+.pl__body th,.pl__body td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-weight:400}
+.pl__body th{font-size:13px;color:var(--muted)}
+
+/* блог */
+.bg-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--pad)}
+.bg-head .crumbs{align-self:flex-start}
+.bg-head h1{margin-top:24px;font-weight:300;font-size:clamp(52px,8vw,120px);letter-spacing:-.055em;line-height:1}
+.bg-head p{margin-top:20px;max-width:420px;font-size:18px;line-height:1.45;color:#4A4A4A}
+.bg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:var(--gap)}
+.bg-c{display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:var(--r-card);background:var(--card)}
+.bg-c__m{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.bg-c__m b{font-weight:400;color:var(--blue)}
+.bg-c h2{font-weight:400;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;line-height:1.15;transition:color .45s var(--ease-btn)}
+.bg-c p{font-size:15px;line-height:1.5;color:#4A4A4A}
+@media (hover:hover){.bg-c:hover h2{color:var(--blue)}}
+@media (max-width:960px){.bg-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.bg-head{padding:28px 20px}.bg-c{padding:24px 20px}}
