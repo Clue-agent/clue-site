@@ -82,6 +82,17 @@ def card(c):
     return f'<div class="pr-brief{"" if k == "rows" else " pk"}"><p class="pr-brief__h">{e(c["title"])} <span>{e(c["tag"])}</span></p>{inner}</div>'
 
 
+def phrase(text):
+    """Блок «как проходит» одной фразой: *тёмные куски*, {marks} — три концепции, {files} — форматы."""
+    marks = ('<i aria-hidden="true"><svg viewBox="-60 -90 120 180"><mask id="pf-cut" maskUnits="userSpaceOnUse" x="-60" y="-100" width="120" height="200">'
+             '<path d="M0-86.6A100 100 0 0 1 0 86.6A100 100 0 0 1 0-86.6Z" fill="#fff"/><path d="M0-90C-34-34 34 34 0 90" fill="none" stroke="#000" stroke-width="13"/></mask>'
+             '<g transform="rotate(32)"><rect class="pf__b" x="-60" y="-100" width="120" height="200" mask="url(#pf-cut)"/></g></svg>'
+             '<svg viewBox="-50 -50 100 100"><circle r="42"/></svg><svg viewBox="-50 -50 100 100"><rect x="-38" y="-38" width="76" height="76"/></svg></i>')
+    files = '<i><span>SVG</span><span>PDF</span><span>PNG</span></i>'
+    t = re.sub(r'\*([^*]+)\*', r'<em>\1</em>', esc(text)).replace('{marks}', marks).replace('{files}', files)
+    return ('<!-- 04 КАК ПРОХОДИТ -->\n<section class="card pf" aria-labelledby="pr-t">\n'
+            f'  <h2 class="aside" id="pr-t">( как проходит )</h2>\n  <p class="pf__t">{t}</p>\n</section>\n\n')
+
 def page(d):
     has_ex = bool(d.get('example')); cards = d.get('cards')
     if cards or not has_ex:   # услуга без кейса: поля, нужные только для кадров с макетами, не требуются
@@ -211,6 +222,8 @@ def page(d):
   <span class="wk__cur" aria-hidden="true">смотреть<br>кейс</span>
 </a>
 '''
+    if d.get('phrase'):
+        body = re.sub(r'<!-- 04 КАК ПРОХОДИТ.*?(?=<!-- 05 )', lambda m: phrase(d['phrase']), body, flags=re.S)
     if not has_ex:
         body = re.sub(r'<!-- 06 ПРИМЕР -->.*?</a>\n', '', body, flags=re.S)
     faq = ''.join(f'<details class="faq__i"><summary>{esc(q)}<i aria-hidden="true"></i></summary><div class="faq__a"><p>{esc(a)}</p></div></details>' for q,a in d['faq'])
