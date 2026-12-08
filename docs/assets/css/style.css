@@ -2028,3 +2028,50 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
 @media (hover:hover){.bg-c:hover h2{color:var(--blue)}}
 @media (max-width:960px){.bg-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.bg-head{padding:28px 20px}.bg-c{padding:24px 20px}}
+
+/* Блок стиля кейса: две одинаковые белые карточки, цвета проекта — в переменных на .cs-sg */
+.cs-sg .cs-two__i{min-height:0;align-items:stretch;padding:28px;background:#fff}
+.cs-sg .sg{display:flex;flex-direction:column;max-width:none}
+.cs-sg .sg__h{align-self:flex-start;font-size:12px;padding:6px 12px;border-radius:999px;background:var(--pill);color:var(--ink)}
+.cs-sg .sg__h--2{margin-top:16px}
+.cs-sg .sg__font{font-size:28px;margin-top:12px}
+.cs-sg .spec{flex:1;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:12px;padding:8px 20px;border-radius:16px;background:var(--pill)}
+.cs-sg .spec__aa{font-size:72px;line-height:1;letter-spacing:-.04em;font-weight:500;color:var(--m)}
+.cs-sg .spec__abc{font-size:12px;line-height:1.5;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.cs-sg .sg-type{margin-top:8px}
+.cs-sg .sg-type__row{padding:8px 0}
+.cs-sg .sg-type__row:last-child{padding-bottom:0}
+.cs-sg .sg-type__row .sg-type__s{font-size:24px!important}
+.cs-sg .sg-type__row:nth-child(n+3) .sg-type__s{font-size:18px!important}
+.cs-sg .sg-type__row:last-child .sg-type__s{font-size:13px!important}
+.cs-sg .sg-cols{grid-template-columns:2fr 1.4fr 1fr 1fr;gap:6px;margin-top:10px;text-align:center}
+.cs-sg .sg-col span{aspect-ratio:auto;height:88px;border-radius:999px}
+.cs-sg .sg-col b{margin-top:4px}
+.cs-sg .sg-btns{margin-top:10px;padding:10px;background:var(--pill)}
+.cs-sg .sg-b{height:34px}
+.cs-sg .sg-b--w{background:var(--m);color:var(--mi)}
+.cs-sg .sg-b--o{color:var(--t);box-shadow:inset 0 0 0 1px var(--t)}
+.cs-sg .sg-b--chip{background:var(--s);color:var(--si);box-shadow:none}
+.cs-sg .sg-grid{flex:1;margin-top:10px}
+.cs-sg .sg-grid>div{display:flex;flex-direction:column}
+.cs-sg .sg-grid span{flex:1;height:auto;min-height:44px;background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--m) 18%,transparent) 0 calc((100% - (var(--n) - 1) * 3px) / var(--n)),transparent 0 calc((100% - (var(--n) - 1) * 3px) / var(--n) + 3px))}
+@media (max-width:640px){
+  .cs-sg .cs-two__i{padding:18px 16px}
+  .cs-sg .sg{padding:0}
+  .cs-sg .sg__h{font-size:11px;padding:4px 10px}
+  .cs-sg .sg__h--2{margin-top:12px}
+  .cs-sg .sg__font{font-size:22px;margin-top:8px}
+  .cs-sg .spec{padding:4px 14px}
+  .cs-sg .spec__aa{font-size:52px}
+  .cs-sg .spec__abc{font-size:10px}
+  .cs-sg .sg-type__row{padding:6px 0}
+  .cs-sg .sg-type__row .sg-type__s{font-size:20px!important}
+  .cs-sg .sg-type__row:nth-child(n+3) .sg-type__s{font-size:15px!important}
+  .cs-sg .sg-type__row:last-child .sg-type__s{font-size:12px!important}
+  .cs-sg .sg-col span{height:56px}
+  .cs-sg .sg-col b{font-size:11px}
+  .cs-sg .sg-col small{font-size:9px}
+  .cs-sg .sg-btns{gap:6px;padding:8px}
+  .cs-sg .sg-b{height:30px;padding:0 11px;font-size:11px}
+  .cs-sg .sg-grid span{min-height:28px}
+}

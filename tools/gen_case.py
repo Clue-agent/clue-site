@@ -39,6 +39,11 @@ def industry(d):
 </section>
 '''
 
+def ink(c):
+    """Цвет текста на плашке цвета c."""
+    r, g, b = (int(c[i:i+2], 16) for i in (1, 3, 5))
+    return '#14161c' if r*.299 + g*.587 + b*.114 > 150 else '#fff'
+
 def more_projects(cur):
     cards = ''
     for n, (slug, bg, name, text, tag) in enumerate([o for o in OTHERS if o[0] != cur][:3]):
@@ -64,6 +69,8 @@ def page(d):
     A = lambda k, v: esc(d.get('alts', {}).get(k, v))   # подписи картинок можно переопределить в данных кейса
     b1, b2, b3 = d.get('buttons', ['Записаться →', 'Узнать о модели', 'Выходные'])
     grid = ''.join(f'<div><b>{w}</b><span style="--n:{n}"></span></div>' for w, n in d.get('grid', [[1440, 12], [768, 8], [390, 4]]))
+    main, second, text = (c for _, c in d['colors'][:3])   # главный, второй, цвет текста
+    sg_vars = f'--m:{main};--mi:{ink(main)};--s:{second};--si:{ink(second)};--t:{text}'
     body = f'''<!-- 01 ПЕРВЫЙ ЭКРАН КЕЙСА -->
 <section class="card cs-hero" aria-labelledby="cs-t">
   <div class="cs-hero__bg" aria-hidden="true" style="background-image:url({I}waves-blue.svg)"></div>
@@ -108,11 +115,12 @@ def page(d):
 </section>
 
 <!-- 06 СТИЛЬ: ШРИФТЫ, ЦВЕТА, КНОПКИ -->
-<div class="cs-two">
+<div class="cs-two cs-sg" style="{sg_vars}">
   <div class="card cs-two__i cs-two__i--warm cs-two__i--sg" data-rv>
     <div class="sg">
       <p class="sg__h">Шрифт</p>
       <p class="sg__font">{esc(d['font'])}</p>
+      <div class="spec" aria-hidden="true"><span class="spec__aa">Аа</span><span class="spec__abc">АБВГДЕЖЗИКЛМНОП<br>РСТУФХЦЧШЩЭЮЯ<br>0123456789</span></div>
       <div class="sg-type">{fonts}</div>
     </div>
   </div>
