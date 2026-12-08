@@ -5,6 +5,7 @@ node_modules/
 Thumbs.db
 _cases/
 _versions/
+_mockups/
 .env
 *.zip
 desktop.ini

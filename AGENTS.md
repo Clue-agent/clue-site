@@ -40,6 +40,7 @@ docs/                 готовый сайт. Руками НЕ править:
 backend/form-handler/ функция Yandex Cloud для формы заявки (сейчас не развёрнута, см. «Форма»)
 brand/                логотипы, фавиконки, аватары для соцсетей (исходники, на сайт не идут)
 _cases/  _versions/  tmp/   рабочие материалы, в .gitignore, в репозиторий не попадают
+_mockups/             PSD-мокапы (zip) и work/ — скрипты сборки рамок; в .gitignore. Готовые рамки → src/assets/img/mockups/
 ```
 
 `README.md` частично устарел (например, про Formspree и «страницы пока не существуют») —
@@ -95,6 +96,12 @@ git push
 ### Блок «как проходит» одной фразой
 Поле `"phrase"` в json услуги заменяет пошаговый блок крупным предложением (сейчас так у логотипа).
 `*куски*` — тёмным, `{marks}` и `{files}` — значки; рисует `phrase()` в gen_service.py.
+
+### Мокапы устройств
+Ноутбук (`.laptop` в style.css, `laptop()` в devices.py) — рамка MacBook из PSD `_mockups/MinimalMacbookProMockup.zip`:
+`src/assets/img/mockups/macbook-front.webp` с прозрачным экраном, скриншот лежит под ней. Разметка прежняя
+(`.laptop > .laptop__scr > img` + пустой `.laptop__base`). Экран 1.572:1, картинка обрезается по верху (object-fit: cover).
+Пересобрать рамку: `_mockups/work/build_front.py` (нужен `pip install psd-tools aggdraw`).
 
 ### Новый кейс
 1. Скриншоты клиента владелец кладёт в `_cases/<имя>/`.
