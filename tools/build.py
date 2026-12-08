@@ -70,6 +70,21 @@ def unlink_missing_cases():
             if s2 != s:
                 open(p, 'w', encoding='utf-8').write(s2)
 
+def version_assets():
+    """К адресам style.css и main.js дописываем ?v=<хеш файла>: после публикации браузер сразу берёт новый файл, а не старый из кэша."""
+    import re, hashlib
+    ver = {}
+    for rel in ('assets/css/style.css', 'assets/js/main.js'):
+        ver[rel] = hashlib.md5(open(os.path.join(OUT, rel), 'rb').read()).hexdigest()[:8]
+    for d, _, fs in os.walk(OUT):
+        for f in fs:
+            if not f.endswith('.html'):
+                continue
+            p = os.path.join(d, f); s = open(p, encoding='utf-8').read()
+            s2 = re.sub(r'(assets/css/style\.css|assets/js/main\.js)"', lambda m: f'{m.group(1)}?v={ver[m.group(1)]}"', s)
+            if s2 != s:
+                open(p, 'w', encoding='utf-8').write(s2)
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -91,6 +106,7 @@ def main():
     n += len(gen_page.build_all())
     fix_service_links()
     unlink_missing_cases()
+    version_assets()
     # в подборе на «Услугах»: у услуг без своей страницы кнопка «подробнее» не нужна — рядом уже есть «обсудить»
     import re
     up = os.path.join(OUT, 'uslugi', 'index.html')
