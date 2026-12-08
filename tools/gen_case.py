@@ -17,7 +17,11 @@ OTHERS = [
     ('stroy', '#E6EAF1', 'Строй', 'Редизайн сайта девелопера: новый логотип, поиск на первом экране и каталог проектов с фильтрами.', 'редизайн'),
     ('mira', '#E3F2F1', 'MIRA', 'Редизайн сайта клиники эстетики: поиск процедур на первом экране, сравнение хит-процедур и понятный прайс.', 'редизайн'),
     ('elamby', '#DDE3FE', 'Elamby', 'Интернет-магазин уличной одежды: название и логотип, флагманская модель на первом экране, готовые образы и карточка товара.', 'интернет-магазин'),
+    ('zionpayment', '#DDF3E8', 'Zionpayment', 'Сайт сервиса криптоэквайринга: живые макеты чекаута и кабинета, страница для разработчиков с примерами кода.', 'сайт компании'),
 ]
+
+# Акцент бренда для градиента карточки проекта (светлый фон из OTHERS → насыщенный оттенок бренда)
+ACCENT = {'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
 
 def industry(d):
     """Ссылка с кейса на отраслевую страницу (поле "industry" в json: адрес, заголовок, текст, кнопка)."""
@@ -39,6 +43,14 @@ def industry(d):
 </section>
 '''
 
+def site_link(d):
+    """Ссылка на живой сайт (поле "site" в json: адрес, подпись). Только для реальных проектов."""
+    if not d.get('site'):
+        return ''
+    href, label = d['site']
+    return (f'<p class="aside cs-about__lb2">( сайт )</p>'
+            f'<a class="btn btn--dark" style="margin-top:14px" href="{esc(href)}" target="_blank" rel="noopener">{esc(label)} <span class="btn__ar" aria-hidden="true">↗</span></a>')
+
 def ink(c):
     """Цвет текста на плашке цвета c."""
     r, g, b = (int(c[i:i+2], 16) for i in (1, 3, 5))
@@ -47,7 +59,7 @@ def ink(c):
 def more_projects(cur):
     cards = ''
     for n, (slug, bg, name, text, tag) in enumerate([o for o in OTHERS if o[0] != cur][:3]):
-        cards += (f'<a class="wk__i" href="proekty/{slug}/" data-rv><div class="wk__im" style="background:{bg}">'
+        cards += (f'<a class="wk__i" href="proekty/{slug}/" data-rv><div class="wk__im wk__im--g" style="--pb:{bg};--pa:{ACCENT.get(slug, bg)}">'
                   f'<div class="laptop laptop--sm" data-par="-0.05"><div class="laptop__scr"><img src="assets/img/concepts/{slug}.webp" alt="{name} — первый экран" width="1200" height="760" loading="lazy"></div><div class="laptop__base"></div></div>'
                   f'<span class="wk__cur" aria-hidden="true">смотреть<br>кейс</span></div>'
                   f'<div class="wk__tx"><span class="wk__n">( {n+1:02d} )</span><h3>{name}</h3><span class="wk__tg">{tag}</span><p>{esc(text)}</p></div></a>')
@@ -93,6 +105,7 @@ def page(d):
     <p class="cs-about__task">{esc(d['task'])}</p>
     <p class="aside cs-about__lb2">( стек работ )</p>
     <ul class="cs-about__stack">{stack}</ul>
+    {site_link(d)}
   </div>
 </section>
 
@@ -173,6 +186,10 @@ def page(d):
 </section>
 
 '''
+    th = dict(d.get('theme') or {})   # тема кейса в цветах проекта: accent, bg, card, tint; mode: dark (по умолчанию) или brand
+    mode = th.pop('mode', 'dark')
+    th_cls = (' cs-th cs-dark' if mode == 'dark' else ' cs-th') if th else ''
+    th_sty = (' style="' + ';'.join(f'--c{k[0]}:{v}' for k, v in th.items()) + '"') if th else ''
     head = f'''<!doctype html>
 <html lang="ru">
 <head>
@@ -192,7 +209,7 @@ def page(d):
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js');setTimeout(function(){{document.documentElement.classList.add('ft-done')}},2500)</script>
 </head>
-<body class="page-case">
+<body class="page-case{th_cls}"{th_sty}>
 <a class="skip" href="#main">Перейти к содержанию</a>
 
 '''

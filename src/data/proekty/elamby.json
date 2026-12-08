@@ -128,6 +128,15 @@
         390,
         4
       ]
-    ]
+    ],
+    "theme": {
+      "mode": "brand",
+      "accent": "#E0FF43",
+      "bg": "#0C1934",
+      "card": "#14244A",
+      "tint": "#F1F3EA",
+      "ink": "#284BFA",
+      "glow": "#284BFA"
+    }
   }
 ]

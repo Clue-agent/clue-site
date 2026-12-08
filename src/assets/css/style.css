@@ -2075,3 +2075,37 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
   .cs-sg .sg-b{height:30px;padding:0 11px;font-size:11px}
   .cs-sg .sg-grid span{min-height:28px}
 }
+/* ТЕМА КЕЙСА (поле "theme" в данных кейса): --ca акцент, --cb фон, --cc карточки, --ct светлый оттенок, --ci цвет меток на светлом (если акцент слишком светлый), --cg свечение карточки с формой (если акцент с фоном дают грязный цвет). .cs-th — тёмный первый экран и акцентные блоки в цветах бренда, .cs-dark — ещё и тёмные карточки стиля */
+.cs-th .cs-hero{background:radial-gradient(55% 60% at 50% 78%,color-mix(in srgb,var(--ca) 34%,transparent),transparent 72%),radial-gradient(40% 40% at 88% 8%,color-mix(in srgb,var(--ca) 12%,transparent),transparent 70%),var(--cb);color:#EEF3F0}
+.cs-th .cs-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px) 0 0/26px 26px;-webkit-mask-image:radial-gradient(70% 70% at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(70% 70% at 50% 45%,#000 20%,transparent 75%);pointer-events:none}
+.cs-th .cs-hero__bg{opacity:.45}
+.cs-th .cs-hero__t span{background:linear-gradient(180deg,#fff 30%,color-mix(in srgb,var(--ca) 55%,#fff) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs-th .cs-hero .crumbs,.cs-th .cs-hero__cap{color:rgba(238,243,240,.6)}
+.cs-th .cs-hero .crumbs [aria-current]{color:#EEF3F0}
+@media (hover:hover){.cs-th .cs-hero .crumbs a:hover{color:var(--ca)}}
+.cs-th .cs-hero__ph{filter:drop-shadow(0 40px 70px color-mix(in srgb,var(--ca) 30%,transparent))}
+.cs-th .cs-name{background:var(--cb)}
+.cs-th .cs-name__ph{filter:saturate(1.1) brightness(.7)}
+.cs-th .cs-name::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,transparent,var(--cb) 95%);pointer-events:none}
+.cs-th .cs-name__t{position:relative;z-index:1}
+.cs-th .cs-two__i--blue{background:radial-gradient(65% 60% at 50% 62%,color-mix(in srgb,var(--ca) 24%,transparent),transparent 75%),var(--cc)}
+.cs-th .cs-two__i--warm:not(.cs-two__i--sg),.cs-th .cs-row{background:linear-gradient(160deg,var(--ct),color-mix(in srgb,var(--ct) 78%,var(--ca)))}
+.cs-th .cs-sg .sg-type__k{color:var(--ci,var(--ca))}
+.cs-dark .cs-sg .cs-two__i{background:var(--cc);color:#EEF3F0}
+.cs-dark .cs-sg .sg{color:#EEF3F0}
+.cs-dark .cs-sg .sg__h,.cs-dark .cs-sg .spec,.cs-dark .cs-sg .sg-btns{background:rgba(255,255,255,.06);color:#EEF3F0}
+.cs-dark .cs-sg .spec__aa,.cs-dark .cs-sg .sg-type__k{color:var(--ca)}
+.cs-dark .cs-sg .spec__abc,.cs-dark .cs-sg .sg-type__m,.cs-dark .cs-sg .sg-col small,.cs-dark .cs-sg .sg-grid b{color:rgba(238,243,240,.5)}
+.cs-dark .cs-sg .sg-type__row{border-top-color:rgba(255,255,255,.1)}
+.cs-dark .cs-sg .sg-col span{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.cs-dark .cs-sg .sg-b--w{background:var(--ca);color:var(--cb)}
+.cs-dark .cs-sg .sg-b--chip{background:color-mix(in srgb,var(--ca) 16%,transparent);color:var(--ca)}
+.cs-dark .cs-sg .sg-grid span{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ca) 22%,transparent) 0 calc((100% - (var(--n) - 1) * 3px) / var(--n)),transparent 0 calc((100% - (var(--n) - 1) * 3px) / var(--n) + 3px))}
+.cs-th .cs-blue{background:radial-gradient(70% 80% at 50% 100%,color-mix(in srgb,var(--cg,var(--ca)) 60%,transparent),transparent 70%),linear-gradient(170deg,var(--cb) 10%,color-mix(in srgb,var(--cg,var(--ca)) 35%,var(--cb)) 100%)}
+.cs-th .cs-blue__bg{opacity:.22}
+.cs-th .cs-pages{background:color-mix(in srgb,var(--ct) 45%,#F0EEEA)}
+.cs-th .cs-br{background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--ca) 18%,transparent),transparent 70%),var(--cb)}
+.cs-th .cs-br__bg{opacity:.35}
+.cs-dark .cs-about .btn--dark{background:var(--cb);color:#fff}
+/* КАРТОЧКИ ПРОЕКТОВ: мягкий градиент от светлого оттенка бренда (--pb) к насыщенному (--pa) с бликом слева сверху */
+.wk__im--g{background:radial-gradient(80% 70% at 15% 0%,rgba(255,255,255,.9),transparent 60%),linear-gradient(160deg,var(--pb),color-mix(in srgb,var(--pb) 62%,var(--pa)))}
