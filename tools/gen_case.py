@@ -18,11 +18,12 @@ OTHERS = [
     ('mira', '#E3F2F1', 'MIRA', 'Редизайн сайта клиники эстетики: поиск процедур на первом экране, сравнение хит-процедур и понятный прайс.', 'редизайн'),
     ('elamby', '#DDE3FE', 'Elamby', 'Интернет-магазин уличной одежды: название и логотип, флагманская модель на первом экране, готовые образы и карточка товара.', 'интернет-магазин'),
     ('qonto', '#F0F0F0', 'Qonto', 'Сайт финансового сервиса для бизнеса: бизнес-счёт, карты и инструменты управления финансами.', 'сайт компании'),
+    ('belgee', '#DDEEF7', 'Belgee', 'Рекламный сайт автодилера: каталог, страница X70, кредитный калькулятор и трейд-ин.', 'рекламный сайт'),
     ('zionpayment', '#DDF3E8', 'Zionpayment', 'Сайт сервиса криптоэквайринга: живые макеты чекаута и кабинета, страница для разработчиков с примерами кода.', 'сайт компании'),
 ]
 
 # Акцент бренда для градиента карточки проекта (светлый фон из OTHERS → насыщенный оттенок бренда)
-ACCENT = {'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
+ACCENT = {'belgee': '#428BB7', 'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
 
 def industry(d):
     """Ссылка с кейса на отраслевую страницу (поле "industry" в json: адрес, заголовок, текст, кнопка)."""
@@ -52,6 +53,15 @@ def site_link(d):
     return (f'<p class="aside cs-about__lb2">( сайт )</p>'
             f'<a class="btn btn--dark" style="margin-top:14px" href="{esc(href)}" target="_blank" rel="noopener">{esc(label)} <span class="btn__ar" aria-hidden="true">↗</span></a>')
 
+def targets(d):
+    if not d.get('targets'):
+        return ''
+    t = d['targets']
+    items = ''.join(f'<div class="cs-targets__item"><strong>{esc(value)}</strong><span>{esc(label)}</span></div>' for value, label in t['items'])
+    return (f'<section class="card cs-targets" aria-label="{esc(t["title"])}">'
+            f'<h2>{esc(t["title"])}</h2><div class="cs-targets__grid">{items}</div>'
+            f'<p>{esc(t["note"])}</p></section>')
+
 def ink(c):
     """Цвет текста на плашке цвета c."""
     r, g, b = (int(c[i:i+2], 16) for i in (1, 3, 5))
@@ -73,6 +83,7 @@ def more_projects(cur):
 '''
 
 def page(d):
+    case_attr = ' data-case="belgee"' if d['slug'] == 'belgee' else ''
     I = f"assets/img/cases/{d['slug']}/"
     cur = HEADER  # «проекты» в меню
     cur = cur.replace('<a class="pill" href="proekty/">проекты</a>', '<a class="pill" href="proekty/" aria-current="page">проекты</a>')
@@ -106,7 +117,7 @@ def page(d):
     <p class="cs-about__task">{esc(d['task'])}</p>
     <p class="aside cs-about__lb2">( стек работ )</p>
     <ul class="cs-about__stack">{stack}</ul>
-    {site_link(d)}
+{'    ' + site_link(d) if d.get('site') else ''}
   </div>
 </section>
 
@@ -174,7 +185,7 @@ def page(d):
   </div>
 </section>
 
-<!-- 10 БРАУЗЕР -->
+{targets(d)}<!-- 10 БРАУЗЕР -->
 <section class="card cs-br" aria-label="{A('br','Раздел технологий в браузере')}">
   <div class="cs-br__bg" aria-hidden="true" style="background-image:url({I}waves-blue.svg)"></div>
   <div class="cs-br__w" data-par="-0.06">{browser(I+'d-specs.webp',A('d-specs','Раздел «Технологии» на компьютере'))}</div>
@@ -210,7 +221,7 @@ def page(d):
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js');setTimeout(function(){{document.documentElement.classList.add('ft-done')}},2500)</script>
 </head>
-<body class="page-case{th_cls}"{th_sty}>
+<body class="page-case{th_cls}"{case_attr}{th_sty}>
 <a class="skip" href="#main">Перейти к содержанию</a>
 
 '''

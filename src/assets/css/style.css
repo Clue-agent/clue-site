@@ -2112,3 +2112,14 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
 .cs-dark .cs-about .btn--dark{background:var(--cb);color:#fff}
 /* КАРТОЧКИ ПРОЕКТОВ: мягкий градиент от светлого оттенка бренда (--pb) к насыщенному (--pa) с бликом слева сверху */
 .wk__im--g{background:radial-gradient(80% 70% at 15% 0%,rgba(255,255,255,.9),transparent 60%),linear-gradient(160deg,var(--pb),color-mix(in srgb,var(--pb) 62%,var(--pa)))}
+
+/* Целевые показатели рекламного сайта */
+.cs-targets{padding:var(--pad);background:#DDEEF7;color:#18394F}
+.cs-targets h2{font-size:clamp(32px,3.4vw,52px);font-weight:400;line-height:1.05;letter-spacing:-.04em}
+.cs-targets__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.cs-targets__item{display:flex;flex-direction:column;gap:10px;padding:24px;background:rgba(255,255,255,.65);border-radius:16px}
+.cs-targets__item strong{font-size:clamp(32px,4vw,64px);line-height:1;letter-spacing:-.05em}
+.cs-targets__item span,.cs-targets p{font-size:16px;line-height:1.45}
+.cs-targets p{margin-top:20px}
+@media(max-width:700px){.cs-targets{padding:32px 20px}.cs-targets__grid{grid-template-columns:1fr;gap:10px}.cs-targets__item{padding:18px}}
+.page-case[data-case="belgee"] .cs-hero::before{content:none}
