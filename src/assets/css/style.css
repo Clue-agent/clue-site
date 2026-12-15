@@ -835,6 +835,9 @@ body.modal-open{overflow:hidden}
 .cs-two__i{position:relative;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:48px}
 .cs-two__i--dark{background:var(--dark);color:#fff}
 .cs-two__lap{width:92%}
+@media (max-width:960px){
+  .cs-two__lap .laptop{margin:0 auto}
+}
 .cs-two__ph{width:min(300px,52%)}
 
 /* этапы */
