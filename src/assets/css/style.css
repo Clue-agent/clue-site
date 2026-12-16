@@ -2123,3 +2123,26 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
 .cs-targets p{margin-top:20px}
 @media(max-width:700px){.cs-targets{padding:32px 20px}.cs-targets__grid{grid-template-columns:1fr;gap:10px}.cs-targets__item{padding:18px}}
 .page-case[data-case="belgee"] .cs-hero::before{content:none}
+
+/* Проекты на главной */
+.home-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px);margin:32px 0 48px}
+.home-case{color:inherit;text-decoration:none;min-width:0}
+.home-case:nth-child(odd):not(:first-child){margin-top:clamp(24px,6vw,90px)}
+.home-case:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.75fr 1fr;gap:clamp(24px,5vw,75px);align-items:center}
+.home-case .visual{aspect-ratio:1.46;overflow:hidden;border-radius:clamp(14px,2vw,28px)}
+.home-case .visual img,.home-case .visual svg{display:block;width:100%;height:100%;object-fit:cover}
+.home-case .meta{display:flex;justify-content:space-between;align-items:center;margin:14px 0 5px;font-size:14px}
+.home-case .arrow{color:var(--blue,#1430d9);font-size:24px}
+.home-case h3{margin:0;font-size:clamp(24px,3vw,46px);line-height:1.05;letter-spacing:-.04em}
+.home-case:first-child h3{font-size:clamp(28px,4vw,64px);overflow-wrap:anywhere}
+.home-case:hover h3{color:var(--blue,#1430d9)}
+@media(max-width:680px){
+.home-cases{grid-template-columns:1fr;gap:28px}
+.home-case,.home-case:first-child{display:block}
+.home-case:nth-child(odd):not(:first-child){margin-top:0}
+}
+.home-cases{margin-inline:var(--pad)}
+.home-case .visual img,.home-case .visual svg{transition:transform .45s cubic-bezier(.2,.65,.3,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.home-case:hover .visual img,.home-case:hover .visual svg{transform:scale(1.045)}
+}
