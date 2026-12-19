@@ -384,7 +384,7 @@ body.menu-open{overflow:hidden}
 .first__steps b{font-weight:400;font-size:26px;letter-spacing:-.03em;line-height:1.15}
 .first__steps p{margin-top:6px;font-size:16px;color:var(--muted)}
 
-/* концепты */
+/* проекты */
 .works{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin:0 var(--gap)}
 .work{display:flex;flex-direction:column;padding:12px;background:var(--card);border-radius:var(--r-card)}
 .work__im{height:380px;border-radius:30px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
@@ -804,7 +804,6 @@ body.modal-open{overflow:hidden}
 .dv-br__bar span{flex:1;max-width:340px;height:20px;margin:0 auto;border-radius:6px;background:#E4E4E4}
 .dv-br img{width:100%}
 
-.cs-badge{position:absolute;right:28px;bottom:28px;z-index:2;height:34px;padding:0 14px;border-radius:999px;background:var(--pill);font-size:13px;display:flex;align-items:center}
 
 /* первый экран */
 .cs-hero{position:relative;margin-top:var(--gap);height:min(820px,calc(100vh - 96px));min-height:600px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
@@ -922,7 +921,6 @@ body.modal-open{overflow:hidden}
   .cs-hero__cap{margin-top:28px;padding:0 20px;font-size:14px}
   .cs-hero__t{font-size:calc(24vw*var(--k,1));margin-top:14px}
   .cs-hero__ph{top:auto;bottom:-60px;width:200px}
-  .cs-badge{right:16px;bottom:16px;z-index:3}
   .cs-about{padding:32px 20px}
   .cs-about__p{margin-top:24px}
   .cs-name{height:300px;min-height:0}

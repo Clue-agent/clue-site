@@ -24,6 +24,7 @@ def stages(items, start):
     return ''.join(f'<li data-rv><div class="cs-st__h"><h3>{esc(t)}</h3><span>( {start+i:02d} )</span></div><p>{esc(p)}</p></li>' for i,(t,p) in enumerate(items))
 
 OTHERS = [
+    ('sotem', '#FFE7DD', 'Сотем', 'Редизайн сайта инженерной компании. Измерительное оборудование, услуги лаборатории и консультация специалиста.', 'редизайн'),
     ('soueast', '#ECE8F3', 'SOUEAST', 'Сайт автодилера: каталог S06, S07 и S09, кредитный калькулятор и trade-in.', 'сайт компании'),
     ('avtodiler', '#DCE6F7', 'Автодилер', 'Премиальный сайт официального дилера: каталог с ценами, подбор по кузову и калькулятор кредита.', 'сайт компании'),
     ('plyn', '#E3E7D6', 'Плынь', 'Сайт студии йоги в Минске: название и логотип, абонементы, аренда залов и сертификаты.', 'сайт компании'),
@@ -36,7 +37,7 @@ OTHERS = [
 ]
 
 # Акцент бренда для градиента карточки проекта (светлый фон из OTHERS → насыщенный оттенок бренда)
-ACCENT = {'soueast': '#293AFF', 'belgee': '#428BB7', 'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
+ACCENT = {'sotem': '#FF5108', 'soueast': '#293AFF', 'belgee': '#428BB7', 'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
 
 def industry(d):
     """Ссылка с кейса на отраслевую страницу (поле "industry" в json: адрес, заголовок, текст, кнопка)."""
@@ -115,7 +116,6 @@ def page(d):
   <p class="cs-hero__cap">{esc(d['caption'])}</p>
   <h1 class="cs-hero__t" id="cs-t" style="--k:{min(1, 6.2/len(d['title'])):.3f}"><span>{esc(d['title'])}</span></h1>
   <div class="cs-hero__ph" data-par="-0.12">{phone(I+'m-hero.webp', d['name']+' — мобильная версия, первый экран')}</div>
-{'<span class="cs-badge">концепт студии</span>' if d.get('concept', False) else ''}
 </section>
 
 <!-- 02 О ПРОЕКТЕ -->
