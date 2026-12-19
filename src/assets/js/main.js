@@ -224,9 +224,35 @@
   // Фильтр проектов
   document.querySelectorAll('[data-filter]').forEach(g => {
     const list = document.querySelector('[data-filter-list]'); if (!list) return;
+    if (g.classList.contains('bg-filter')) {
+      const cards = [...list.querySelectorAll('.bg-c')];
+      const counts = new Map([['all', cards.length]]);
+      cards.forEach(card => {
+        const topic = card.querySelector('.bg-c__m b').textContent.trim();
+        card.dataset.type = topic;
+        counts.set(topic, (counts.get(topic) || 0) + 1);
+      });
+      if (counts.size < 3) return;
+      counts.forEach((count, topic) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.f = topic;
+        button.textContent = topic === 'all' ? 'все статьи' : topic;
+        const number = document.createElement('span');
+        number.textContent = count;
+        button.append(number);
+        button.classList.toggle('is-on', topic === 'all');
+        button.setAttribute('aria-pressed', topic === 'all');
+        g.append(button);
+      });
+      g.hidden = false;
+    }
     const bs = [...g.querySelectorAll('button')];
     bs.forEach(b => b.addEventListener('click', () => {
-      bs.forEach(x => x.classList.toggle('is-on', x === b));
+      bs.forEach(x => {
+        x.classList.toggle('is-on', x === b);
+        if (x.hasAttribute('aria-pressed')) x.setAttribute('aria-pressed', x === b);
+      });
       list.querySelectorAll('[data-type]').forEach(c => { const show = b.dataset.f === 'all' || c.dataset.type === 'all' || c.dataset.type === b.dataset.f; c.classList.toggle('is-hid', !show); });
     }));
   });
