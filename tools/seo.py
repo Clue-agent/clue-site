@@ -56,10 +56,11 @@ SERVICE_PRICE = {
     '/otrasli/studii/': 1500,
     '/otrasli/stroitelstvo/': 1700,
     '/otrasli/finteh/': 2500,
+    '/otrasli/promyshlennost/': 2500,
 }
 
 # приоритеты для sitemap
-PRIORITY = {'/': '1.0', '/uslugi/': '0.9', '/proekty/': '0.8', '/kontakty/': '0.7', '/o-studii/': '0.6', '/politika/': '0.2', '/otrasli/avtosalony/': '0.8', '/otrasli/studii/': '0.8', '/otrasli/stroitelstvo/': '0.8', '/otrasli/finteh/': '0.8', '/razrabotka-saitov-mogilev/': '0.9'}
+PRIORITY = {'/': '1.0', '/uslugi/': '0.9', '/proekty/': '0.8', '/kontakty/': '0.7', '/o-studii/': '0.6', '/politika/': '0.2', '/otrasli/avtosalony/': '0.8', '/otrasli/studii/': '0.8', '/otrasli/stroitelstvo/': '0.8', '/otrasli/finteh/': '0.8', '/otrasli/promyshlennost/': '0.8', '/razrabotka-saitov-mogilev/': '0.9'}
 
 
 def _url_path(rel):
