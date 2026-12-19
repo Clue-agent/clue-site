@@ -2146,3 +2146,6 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
 .home-case:hover .visual img,.home-case:hover .visual svg{transform:scale(1.045)}
 }
+.cs-pages--gallery .cs-pages__im{height:auto;overflow:visible;margin:0;gap:12px}
+.cs-pages--gallery .cs-pages__im img{display:block;min-width:0;margin:0}
+.cs-pages--gallery .cs-pages__im img:nth-child(3n + 2){margin-top:30px}

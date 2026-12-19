@@ -8,10 +8,23 @@ U = '<svg class="mark__u" viewBox="0 0 300 24" preserveAspectRatio="none" aria-h
 
 from devices import phone, tablet, laptop, browser
 
+def pages_gallery(d, image_dir):
+    if d.get('pages_previews'):
+        items = ''.join(
+            f'<img src="{image_dir}{esc(file)}.webp" alt="" loading="lazy">'
+            for file, _ in d['pages_previews']
+        )
+        return f'<div class="cs-pages__im" aria-hidden="true">{items}</div>'
+    return (f'<div class="cs-pages__im" aria-hidden="true">'
+            f'<img src="{image_dir}p-home.webp" alt="" loading="lazy" data-par="-0.05">'
+            f'<img src="{image_dir}p-model.webp" alt="" loading="lazy" data-par="0.04">'
+            f'<img src="{image_dir}p-drive.webp" alt="" loading="lazy" data-par="-0.09"></div>')
+
 def stages(items, start):
     return ''.join(f'<li data-rv><div class="cs-st__h"><h3>{esc(t)}</h3><span>( {start+i:02d} )</span></div><p>{esc(p)}</p></li>' for i,(t,p) in enumerate(items))
 
 OTHERS = [
+    ('soueast', '#ECE8F3', 'SOUEAST', 'Сайт автодилера: каталог S06, S07 и S09, кредитный калькулятор и trade-in.', 'сайт компании'),
     ('avtodiler', '#DCE6F7', 'Автодилер', 'Премиальный сайт официального дилера: каталог с ценами, подбор по кузову и калькулятор кредита.', 'сайт компании'),
     ('plyn', '#E3E7D6', 'Плынь', 'Сайт студии йоги в Минске: название и логотип, абонементы, аренда залов и сертификаты.', 'сайт компании'),
     ('stroy', '#E6EAF1', 'Строй', 'Редизайн сайта девелопера: новый логотип, поиск на первом экране и каталог проектов с фильтрами.', 'редизайн'),
@@ -23,7 +36,7 @@ OTHERS = [
 ]
 
 # Акцент бренда для градиента карточки проекта (светлый фон из OTHERS → насыщенный оттенок бренда)
-ACCENT = {'belgee': '#428BB7', 'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
+ACCENT = {'soueast': '#293AFF', 'belgee': '#428BB7', 'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
 
 def industry(d):
     """Ссылка с кейса на отраслевую страницу (поле "industry" в json: адрес, заголовок, текст, кнопка)."""
@@ -174,15 +187,13 @@ def page(d):
 </section>
 
 <!-- 09 ОСНОВНЫЕ СТРАНИЦЫ -->
-<section class="card cs-pages" aria-labelledby="pg-t">
+<section class="card cs-pages{' cs-pages--gallery' if d.get('pages_previews') else ''}" aria-labelledby="pg-t">
   <div class="cs-pages__tx">
     <p class="aside">( о сайте )</p>
     <h2 class="cs-pages__t" id="pg-t" data-rv>Основные страницы</h2>
     {''.join(f'<p class="cs-pages__p">{esc(p)}</p>' for p in d['pages_text'])}
   </div>
-  <div class="cs-pages__im" aria-hidden="true">
-    <img src="{I}p-home.webp" alt="" loading="lazy" data-par="-0.05"><img src="{I}p-model.webp" alt="" loading="lazy" data-par="0.04"><img src="{I}p-drive.webp" alt="" loading="lazy" data-par="-0.09">
-  </div>
+  {pages_gallery(d, I)}
 </section>
 
 {targets(d)}<!-- 10 БРАУЗЕР -->
