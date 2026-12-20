@@ -821,6 +821,8 @@ body.modal-open{overflow:hidden}
 .cs-about__task{margin-top:14px;font-size:17px;line-height:1.5}
 .cs-about__lb2{margin-top:36px}
 .cs-about__stack{margin-top:12px;font-size:17px;line-height:1.85}
+.cs-about__stack--industry{display:grid;gap:8px;line-height:1.35}
+.cs-about__stack--industry li{text-wrap:pretty}
 
 /* большая карточка с названием */
 .cs-name{position:relative;height:min(76vh,720px);min-height:420px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0D0D0F}
