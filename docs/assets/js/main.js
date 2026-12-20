@@ -498,9 +498,14 @@
       try {
         const token = await getToken();
         const fd = new FormData(form);
+        const adDetails = fd.get('format') === 'Реклама'
+          ? [document.querySelector('[name="ad_task"]:checked')?.value,
+             fd.get('ad_channel') && 'Площадка: ' + fd.get('ad_channel'),
+             fd.get('ad_market') && 'Страна показов: ' + fd.get('ad_market')].filter(Boolean)
+          : [];
         const payload = {
           format: fd.get('format') || '', name: fd.get('name') || '', contact: fd.get('contact') || '',
-          message: fd.get('message') || '', agree: agree.checked, website: fd.get('website') || '',
+          message: [...adDetails, fd.get('message')].filter(Boolean).join('\n'), agree: agree.checked, website: fd.get('website') || '',
           t: t0 ? Date.now() - t0 : 0, token, page: location.pathname
         };
         let res, bot = false;
@@ -547,12 +552,27 @@
   });
 
   // Модальное окно заявки
+  const adAction = document.querySelector('[data-ad-action]');
+  if (adAction) {
+    const tasks = document.querySelectorAll('[name="ad_task"]');
+    const updateAction = () => {
+      adAction.textContent = document.querySelector('[name="ad_task"]:checked').dataset.action;
+    };
+    tasks.forEach(task => task.addEventListener('change', updateAction));
+    window.addEventListener('pageshow', updateAction);
+  }
   const modal = document.getElementById('m-lead');
   if (modal) {
     const box = modal.querySelector('.modal__box');
     const mform = modal.querySelector('form');
     let lastFocus = null, closeT;
-    const focusables = () => [...modal.querySelectorAll('a[href], button:not([disabled]), input, textarea')].filter(el => el.offsetParent !== null);
+    const adFields = mform.querySelector('[data-ad-fields]');
+    const syncAdFields = () => {
+      adFields.hidden = mform.querySelector('input[name="format"]:checked')?.value !== 'Реклама';
+      adFields.disabled = adFields.hidden;
+    };
+    mform.addEventListener('change', e => { if (e.target.name === 'format') syncAdFields(); });
+    const focusables = () => [...modal.querySelectorAll('a[href], button:not([disabled]), input, select, textarea')].filter(el => el.offsetParent !== null);
     const resetForm = () => {
       const ok = mform.querySelector('.form__ok');
       if (!ok.hidden) { ok.hidden = true; mform.querySelector('.form__body').hidden = false; mform.reset(); }
@@ -564,6 +584,7 @@
       lastFocus = document.activeElement;
       resetForm();
       if (fmt) { const r = mform.querySelector('input[name="format"][value="' + fmt + '"]'); if (r) r.checked = true; }
+      syncAdFields();
       if (msg) { const m = mform.querySelector('[name="message"]'); if (m) m.value = msg; }
       if (body.classList.contains('menu-open')) setMenu(false);
       const ddEl = document.getElementById('dd');
@@ -586,8 +607,9 @@
       if (!t) return;
       e.preventDefault();
       e.stopPropagation();
-      openModal(t.dataset.format, t.dataset.msg);
-      track('form_open', { form_format: t.dataset.format || 'не указан' });
+      const format = t.dataset.format || (adAction ? 'Реклама' : '');
+      openModal(format, t.dataset.msg);
+      track('form_open', { form_format: format || 'не указан' });
     }, true);
     modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
     document.addEventListener('keydown', e => {

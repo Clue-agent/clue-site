@@ -2158,3 +2158,119 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
 .cs-pages--gallery .cs-pages__im{height:auto;overflow:visible;margin:0;gap:12px}
 .cs-pages--gallery .cs-pages__im img{display:block;min-width:0;margin:0}
 .cs-pages--gallery .cs-pages__im img:nth-child(3n + 2){margin-top:30px}
+
+/* Реклама */
+
+.ad-block{padding:var(--pad);background:white}
+.ad-block h1,.ad-block h2,.ad-block h3{font-weight:400;line-height:1.04;letter-spacing:-.05em}
+.ad-block h1{font-size:clamp(44px,7vw,108px);margin:22px 0}
+.ad-block h2{font-size:clamp(36px,4.8vw,72px);margin-bottom:40px}
+.ad-block h3{font-size:clamp(25px,2.4vw,36px);margin-bottom:14px}
+.ad-block p{font-size:clamp(17px,1.55vw,23px);line-height:1.35;letter-spacing:-.02em}
+.ad-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.ad-cols p{color:#585963}
+.ad-start{background:#e8edff;text-align:center;margin-top:var(--gap)}
+.ad-intro{max-width:660px;margin:0 auto 34px;color:#565965}
+.ad-start small{display:block;margin-top:14px;font-size:16px}
+.ad-task{position:relative;text-align:left;cursor:pointer}
+.ad-task input{position:absolute;opacity:0}
+.ad-task>span{display:flex;flex-direction:column;justify-content:space-between;gap:32px;height:100%;border-radius:22px;background:white;padding:clamp(20px,2.3vw,36px);font-size:clamp(23px,2.35vw,36px);letter-spacing:-.035em;line-height:1.1}
+.ad-task>span span{max-width:14ch}
+.ad-task:hover>span{box-shadow:inset 0 0 0 2px var(--blue)}
+.ad-task input:checked+span{background:var(--blue);color:white}
+.ad-task input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.ad-start .btn{margin-top:32px}
+.ad-results{display:grid;grid-template-columns:1fr 46%;align-items:center;gap:6%;background:#171923;color:white}
+.ad-results p{margin-top:20px;color:#d9dce8}
+.ad-chart{background:white;color:var(--ink);border-radius:24px;padding:clamp(20px,2.6vw,42px);margin:0;font-size:20px}
+.ad-chart figcaption,.ad-total,.ad-numbers{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ad-chart small,.ad-numbers{color:#646772;font-size:16px}
+.ad-numbers{margin:28px 0}
+.ad-numbers strong{display:block;color:var(--ink);font-weight:400;font-size:clamp(30px,3.5vw,56px);letter-spacing:-.055em}
+.ad-chart ol{display:flex;list-style:none;padding:0;gap:6%;align-items:end;margin:0 0 18px;text-align:center}
+.ad-chart li{flex:1}
+.ad-chart li:after{content:'';display:block;margin-top:7px;height:calc(var(--count)*6px);background:#c4ccff;border-radius:8px 8px 0 0}
+.ad-chart li:last-child:after{background:var(--blue)}
+.ad-total{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ad-tile{background:#f7ecf2;padding:clamp(20px,2.3vw,36px);border-radius:24px;scroll-margin-top:100px}
+.ad-tile:nth-child(2){background:#e8efff}
+.ad-tile:nth-child(3){background:#fcf2d9}
+.ad-tile svg{display:block;background:white;border-radius:16px;padding:6px;color:var(--blue);width:54px;height:54px;margin-bottom:24px}
+.page-uslugi-reklama .go__t{margin-top:0}
+.page-uslugi-reklama .go__act{align-items:flex-end;justify-content:center}
+@media(max-width:850px){
+  .ad-results{grid-template-columns:1fr;gap:26px}
+  .ad-block h2{margin-bottom:24px}
+  .ad-cols{grid-template-columns:1fr;gap:18px}
+  .ad-start .ad-cols{gap:10px}
+  .ad-task>span{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;font-size:20px;padding:16px}
+  .ad-task svg{width:32px;height:32px;flex:none}
+  .ad-task>span span{max-width:none}
+  .page-uslugi-reklama .go__act{align-items:flex-start}
+}
+@media(max-width:480px){
+  .ad-block{padding:26px 18px}
+  .ad-start .btn{font-size:16px;padding-inline:16px}
+  .ad-chart{font-size:17px;padding:16px}
+  .ad-chart small,.ad-numbers{font-size:14px}
+}
+.form__ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0;padding:0;margin:16px 0}
+.form__ads[hidden]{display:none}
+.form__ads legend{margin-bottom:8px}
+.form__ads label{min-width:0;font-size:14px}
+.form__ads select{display:block;width:100%;margin-top:5px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+
+@media(max-width:480px){
+
+  .form__ads{grid-template-columns:1fr}
+}
+
+/* Фотография и тёмные секции страницы рекламы */
+.page-uslugi-reklama{
+  --ad-lime:#d6ff4b;
+  --blue:#416720;
+  --blue-d:#2e4d14;
+  --blue-l:var(--ad-lime);
+  --on-blue-muted:#e7f2d5;
+  background:#101010;
+}
+.page-uslugi-reklama .faq{--blue:var(--ad-lime)}
+.page-uslugi-reklama .faq__i[open] summary i{color:#161912}
+.page-uslugi-reklama .ad-cover :focus-visible,
+.page-uslugi-reklama .go :focus-visible,
+.page-uslugi-reklama .ft :focus-visible{outline-color:var(--ad-lime)}
+@media(hover:hover){
+  .page-uslugi-reklama .ck__yes:hover{background:var(--blue-d)}
+}
+.ad-cover{position:relative;display:grid;align-items:end;isolation:isolate;overflow:hidden;min-height:clamp(540px,67vw,800px);background:#352c25;color:#fff;padding:var(--pad)}
+.ad-cover img,.ad-cover::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.ad-cover img{object-fit:cover;object-position:center 55%}
+.ad-cover::after{content:'';background:linear-gradient(90deg,rgba(17,12,8,.56),transparent 90%),linear-gradient(0deg,#100c0ae8,transparent 76%)}
+.ad-cover__content{max-width:780px;padding-block:20px}
+.ad-cover h1{font-size:clamp(43px,8vw,119px);line-height:.96;letter-spacing:-.065em;font-weight:400}
+.ad-cover p{max-width:495px;margin:26px 0;font-size:clamp(17px,2vw,24px);line-height:1.35}
+.page-uslugi-reklama .ad-accent,.ad-start .btn,.page-uslugi-reklama .go__act .btn{background:#d6ff4b;color:#161912}
+.ad-start{background:#101010;color:#f5f5f2;scroll-margin-top:100px;padding-block:clamp(48px,8vw,112px)}
+.ad-start .ad-intro,.ad-start small{color:#babbb3}
+.ad-start h2{margin-bottom:20px}
+.ad-task>span{background:#232422;color:#f5f5f2}
+.ad-task input:checked+span{background:#d6ff4b;color:#151711}
+.ad-task input:focus-visible+span{outline-color:#d6ff4b}
+.ad-task:hover>span{box-shadow:inset 0 0 0 2px #d6ff4b}
+.ad-results{background:#171816}
+.ad-chart li:after{background:#dce7b9}
+.ad-chart li:last-child:after{background:#8da91e}
+.ad-tile,.ad-tile:nth-child(2),.ad-tile:nth-child(3){background:#eff0eb}
+.ad-tile svg{color:#333a24}
+.page-uslugi-reklama #ads-faq{color:#f5f5f2}
+.page-uslugi-reklama .faq{background:#20211f;color:#f5f5f2}
+.page-uslugi-reklama .faq__i{border-color:#3a3b37}
+.page-uslugi-reklama .faq__a{color:#d5d7cf}
+.page-uslugi-reklama .go{background:#242620;color:#f5f5f2}
+.page-uslugi-reklama .go__p{color:#d5d7cf}
+.page-uslugi-reklama .go .cs-blue__bg{display:none}
+@media(max-width:600px){
+  .ad-cover{min-height:580px;padding:24px}
+  .ad-cover img{object-position:58% center}
+  .ad-cover::after{background:linear-gradient(0deg,#100c0af5 6%,#100c0a08 85%)}
+}
