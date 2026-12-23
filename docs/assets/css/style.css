@@ -2274,3 +2274,29 @@ body.modal-open .ck,body.menu-open .ck{opacity:0;pointer-events:none}
   .ad-cover img{object-position:58% center}
   .ad-cover::after{background:linear-gradient(0deg,#100c0af5 6%,#100c0a08 85%)}
 }
+
+.cs-pages--gallery .cs-pages__im--scroll{
+  --preview-height:440px;
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 24px)/3);
+  min-width:0;
+  overflow:auto hidden;
+  scrollbar-width:none;
+  scroll-snap-type:x proximity;
+}
+.cs-pages__screen{
+  max-height:var(--preview-height);
+  min-width:0;
+  overflow:hidden auto;
+  border-radius:6px;
+  scroll-snap-align:start;
+  scrollbar-width:none;
+}
+.cs-pages--gallery .cs-pages__screen img{margin:0;border-radius:0;box-shadow:none}
+.cs-pages__screen:focus-visible,.cs-pages__im--scroll:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(max-width:700px){
+  .cs-pages--gallery .cs-pages__im--scroll{--preview-height:300px;grid-auto-columns:calc((100% - 12px)/2)}
+}
+
+.cs-pages__im--scroll::-webkit-scrollbar,.cs-pages__screen::-webkit-scrollbar{display:none}

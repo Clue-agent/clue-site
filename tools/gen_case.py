@@ -9,6 +9,13 @@ U = '<svg class="mark__u" viewBox="0 0 300 24" preserveAspectRatio="none" aria-h
 from devices import phone, tablet, laptop, browser
 
 def pages_gallery(d, image_dir):
+    if d.get('scroll_previews'):
+        items = ''.join(
+            f'<div class="cs-pages__screen" tabindex="0" role="region" aria-label="{html.escape(label, quote=True)}">'
+            f'<img src="{image_dir}{esc(file)}.webp" alt="{html.escape(label, quote=True)}" loading="lazy"></div>'
+            for file, label in d['pages_previews']
+        )
+        return f'<div class="cs-pages__im cs-pages__im--scroll" tabindex="0" role="region" aria-label="Скриншоты страниц">{items}</div>'
     if d.get('pages_previews'):
         items = ''.join(
             f'<img src="{image_dir}{esc(file)}.webp" alt="" loading="lazy">'
@@ -24,6 +31,9 @@ def stages(items, start):
     return ''.join(f'<li data-rv><div class="cs-st__h"><h3>{esc(t)}</h3><span>( {start+i:02d} )</span></div><p>{esc(p)}</p></li>' for i,(t,p) in enumerate(items))
 
 OTHERS = [
+    ("gosmed", "#EFEEF7", "Клиника СПбГУ", "Сайт Клиники им. Н. И. Пирогова СПбГУ с направлениями, разделом для пациентов и прейскурантом.", "сайт компании"),
+    ("cmclinic", "#EFF5F3", "Столичная клиника", "Сайт клиники с поиском по прайсу и записью на приём.", "сайт компании"),
+    ("medcentrservis", "#F8EAF6", "Медцентрсервис", "Сайт сети клиник с каталогом услуг, выбором филиала и онлайн-записью.", "сайт компании"),
     ('sotem', '#FFE7DD', 'Сотем', 'Редизайн сайта инженерной компании. Измерительное оборудование, услуги лаборатории и консультация специалиста.', 'редизайн'),
     ('soueast', '#ECE8F3', 'SOUEAST', 'Сайт автодилера: каталог S06, S07 и S09, кредитный калькулятор и trade-in.', 'сайт компании'),
     ('avtodiler', '#DCE6F7', 'Автодилер', 'Премиальный сайт официального дилера: каталог с ценами, подбор по кузову и калькулятор кредита.', 'сайт компании'),
@@ -37,7 +47,7 @@ OTHERS = [
 ]
 
 # Акцент бренда для градиента карточки проекта (светлый фон из OTHERS → насыщенный оттенок бренда)
-ACCENT = {'sotem': '#FF5108', 'soueast': '#293AFF', 'belgee': '#428BB7', 'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
+ACCENT = {"gosmed": "#777BC0", "cmclinic": "#EA003D", "medcentrservis": "#FA0861", 'sotem': '#FF5108', 'soueast': '#293AFF', 'belgee': '#428BB7', 'qonto': '#777777', 'avtodiler': '#3B7BE8', 'plyn': '#A9B98A', 'stroy': '#F2604C', 'mira': '#1FA8A4', 'elamby': '#284BFA', 'zionpayment': '#32DB9A'}
 
 def industry(d):
     """Ссылка с кейса на отраслевую страницу (поле "industry" в json: адрес, заголовок, текст, кнопка)."""
@@ -83,7 +93,10 @@ def ink(c):
 
 def more_projects(cur):
     cards = ''
-    for n, (slug, bg, name, text, tag) in enumerate([o for o in OTHERS if o[0] != cur][:3]):
+    medical = ('medcentrservis', 'cmclinic', 'gosmed')
+    others = [o for o in OTHERS if o[0] != cur]
+    others.sort(key=lambda project: (project[0] in medical) != (cur in medical))
+    for n, (slug, bg, name, text, tag) in enumerate(others[:3]):
         cards += (f'<a class="wk__i" href="proekty/{slug}/" data-rv><div class="wk__im wk__im--g" style="--pb:{bg};--pa:{ACCENT.get(slug, bg)}">'
                   f'<div class="laptop laptop--sm" data-par="-0.05"><div class="laptop__scr"><img src="assets/img/concepts/{slug}.webp" alt="{name} — первый экран" width="1200" height="760" loading="lazy"></div><div class="laptop__base"></div></div>'
                   f'<span class="wk__cur" aria-hidden="true">смотреть<br>кейс</span></div>'
