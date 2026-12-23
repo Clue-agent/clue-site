@@ -234,7 +234,7 @@ def page(d):
   <div class="card faq">{faq}</div>
 </section>
 '''
-    more = ''.join(f'<a class="card more__i" href="{m[2]}" data-rv><span class="more__n">{esc(m[0])}</span><b>{esc(m[1])}</b>' + (f'<span class="more__d">{esc(m[4])}</span>' if len(m) > 4 else '') + f'<span class="more__p">{esc(m[3])}</span><span class="more__ar" aria-hidden="true">→</span></a>' for m in d['more'])
+    more = ''.join(f'<a class="card more__i" href="{m[2]}" data-rv><span class="more__n">{esc(m[0])}</span> <b>{esc(m[1])}</b>' + (f'<span class="more__d">{esc(m[4])}</span>' if len(m) > 4 else '') + f'<span class="more__p">{esc(m[3])}</span> <span class="more__ar" aria-hidden="true">→</span></a>' for m in d['more'])
     body += f'''
 <!-- 13 ДРУГИЕ УСЛУГИ -->
 <section aria-labelledby="more-t">
